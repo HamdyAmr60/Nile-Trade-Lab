@@ -15,7 +15,7 @@ Built and verified on real device CLI output (`show running-config`) and live DH
 | HQ-R2 | HQ gateway router 2 (HSRP standby), router-on-a-stick, OSPF | Cisco IOSv 15.2 |
 | HQ-SW1 | HQ access/distribution switch, trunks + access ports, rapid-PVST | Cisco IOSvL2 |
 | BR-R | Branch router, branch LAN + DHCP relay, OSPF | Cisco IOSv 15.2 |
-| DC1 | Domain controller + DHCP server (dc1.nile.local) | Windows Server VM |
+| DC1 | Domain controller + DHCP server (dc1.nile.local) | Windows Server 2019 VM |
 | BR-PC1, GUEST-PC, HQ-CLIENT | End hosts | VPCS / VMs |
 | NAT1 | Simulated internet (GNS3 NAT node) | GNS3 built-in |
 
@@ -61,6 +61,19 @@ Firewall configuration evidence:
 - [Static route 10.10.0.0/16 via the HSRP VIP](screenshots/7-07-fortigate-static-routes.jpg)
 - [Interfaces: port1 WAN / port2 inside](screenshots/8-08-fortigate-interfaces.jpg)
 
+## Active Directory
+
+DC1 runs Active Directory Domain Services for the **nile.local** domain on Windows Server 2019, alongside the DHCP role. The Default Domain Policy enforces a hardened password baseline for every domain account:
+
+- Enforce password history: 24 passwords remembered
+- Maximum password age: 42 days
+- Minimum password age: 1 day
+- Minimum password length: 10 characters
+- Password must meet complexity requirements: Enabled
+- Store passwords using reversible encryption: Disabled
+
+[Group Policy: default domain password policy](screenshots/11-09-ad-gpo-password-policy.jpg)
+
 ## Configs
 
 Full sanitized `show running-config` output, no credentials in any file:
@@ -77,7 +90,7 @@ Full sanitized `show running-config` output, no credentials in any file:
 - **FortiGate shows "time is out of sync"** - NTP was not configured on the firewall VM in this run.
 - **HTTP administrative access is enabled** on the FortiGate interfaces (visible in the interfaces screenshot). Acceptable for an isolated lab; on anything real, admin access should be HTTPS/SSH only.
 - FortiGate-VM trial license limits the number of interfaces and policies, which is why the design terminates everything on two ports.
-- The Active Directory side (domain structure, OUs, users, group policies) and the remaining lab stages are **in progress** and will be added to this repo.
+- The rest of the Active Directory build (OUs, users, computers and further group policies) and the remaining lab stages are **in progress** and will be added to this repo.
 
 ## Environment
 
