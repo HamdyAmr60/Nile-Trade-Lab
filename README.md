@@ -63,7 +63,17 @@ Firewall configuration evidence:
 
 ## Active Directory
 
-DC1 runs Active Directory Domain Services for the **nile.local** domain on Windows Server 2019, alongside the DHCP role. The Default Domain Policy enforces a hardened password baseline for every domain account:
+DC1 runs Active Directory Domain Services for the **nile.local** domain on Windows Server 2019, alongside the DHCP role.
+
+### Domain structure
+
+The directory is organized into organizational units per site and department. The **HQ** OU contains the **Sales** and **IT** OUs, and a **Branch** OU covers the branch office. The **IT-Admins** security group and its members (Ali Admin and Mona Admin) live in **HQ/IT**, separating administrative accounts from regular user accounts.
+
+[Active Directory Users and Computers: OU structure for nile.local](screenshots/13-11-ad-aduc-ou-structure.jpg)
+
+### Password and lockout hardening
+
+The Default Domain Policy enforces a hardened password baseline for every domain account:
 
 - Enforce password history: 24 passwords remembered
 - Maximum password age: 42 days
@@ -73,6 +83,14 @@ DC1 runs Active Directory Domain Services for the **nile.local** domain on Windo
 - Store passwords using reversible encryption: Disabled
 
 [Group Policy: default domain password policy](screenshots/11-09-ad-gpo-password-policy.jpg)
+
+Account lockout policy protects against password guessing:
+
+- Account lockout duration: 30 minutes
+- Account lockout threshold: 5 invalid logon attempts
+- Reset account lockout counter after: 30 minutes
+
+[Group Policy: account lockout policy](screenshots/12-10-ad-gpo-account-lockout.jpg)
 
 ## Configs
 
@@ -90,7 +108,7 @@ Full sanitized `show running-config` output, no credentials in any file:
 - **FortiGate shows "time is out of sync"** - NTP was not configured on the firewall VM in this run.
 - **HTTP administrative access is enabled** on the FortiGate interfaces (visible in the interfaces screenshot). Acceptable for an isolated lab; on anything real, admin access should be HTTPS/SSH only.
 - FortiGate-VM trial license limits the number of interfaces and policies, which is why the design terminates everything on two ports.
-- The rest of the Active Directory build (OUs, users, computers and further group policies) and the remaining lab stages are **in progress** and will be added to this repo.
+- Further AD hardening, computers and the remaining lab stages are **in progress** and will be added to this repo.
 
 ## Environment
 
