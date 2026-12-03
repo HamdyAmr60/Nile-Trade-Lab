@@ -4,7 +4,7 @@ A multi-site enterprise network lab built in GNS3 for a fictional company, **NIL
 
 Built and verified on real device CLI output (`show running-config`) and live DHCP/DORA tests.
 
-![Topology](screenshots/01-topology-gns3.jpg)
+![Topology](screenshots/1-01-topology-gns3.jpg)
 
 ## Topology
 
@@ -52,14 +52,14 @@ All internal networks come from 10.10.0.0/16.
 
 DHCP relay and the Windows Server scopes were tested end to end:
 
-- **BR-PC1** received 10.10.50.50 from the BRANCH scope on DC1 (across the WAN links, via `ip helper-address` on BR-R): [DHCP lease on DC1](screenshots/02-dhcp-branch-lease-br-pc1.jpg)
-- **GUEST-PC** completed a full DORA and received 10.10.30.50/24, gateway 10.10.30.1 (the HSRP VIP), from the GUESTS scope: [VPCS DORA output](screenshots/04-guest-pc-dhcp-dora.jpg) - [DHCP lease on DC1](screenshots/05-dhcp-guests-lease-guest-pc.jpg)
+- **BR-PC1** received 10.10.50.50 from the BRANCH scope on DC1 (across the WAN links, via `ip helper-address` on BR-R): [DHCP lease on DC1](screenshots/2-02-dhcp-branch-lease-br-pc1.jpg)
+- **GUEST-PC** completed a full DORA and received 10.10.30.50/24, gateway 10.10.30.1 (the HSRP VIP), from the GUESTS scope: [VPCS DORA output](screenshots/4-04-guest-pc-dhcp-dora.jpg) - [DHCP lease on DC1](screenshots/5-05-dhcp-guests-lease-guest-pc.jpg)
 
 Firewall configuration evidence:
 
-- [Firewall policies (NILETRADETOINTERNET / GUESTTOINTERNET)](screenshots/06-fortigate-firewall-policy.jpg)
-- [Static route 10.10.0.0/16 via the HSRP VIP](screenshots/07-fortigate-static-routes.jpg)
-- [Interfaces: port1 WAN / port2 inside](screenshots/08-fortigate-interfaces.jpg)
+- [Firewall policies (NILETRADETOINTERNET / GUESTTOINTERNET)](screenshots/6-06-fortigate-firewall-policy.jpg)
+- [Static route 10.10.0.0/16 via the HSRP VIP](screenshots/7-07-fortigate-static-routes.jpg)
+- [Interfaces: port1 WAN / port2 inside](screenshots/8-08-fortigate-interfaces.jpg)
 
 ## Configs
 
